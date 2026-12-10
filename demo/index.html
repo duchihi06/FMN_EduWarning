@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FMN_EduWarning — Hệ thống Dự báo Học lực &amp; Cảnh báo Học tập Sớm (HaUI)</title>
+  <meta name="description" content="Trang trình bày dự án Nghiên cứu Khoa học: Dự báo xếp loại học lực và cảnh báo học tập sớm dựa trên Mạng Nơ-ron Mờ Fuzzy Min-Max Liên hoàn (Cascade FMNN) kết hợp Quy chế đào tạo Trường Đại học Công nghiệp Hà Nội (HaUI)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script src="assets/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <!-- ======================= TOP STICKY NAVIGATION ======================= -->
+  <header class="top-nav">
+    <div class="container nav-inner">
+      <a href="#tong-quan" class="brand-logo">
+        <div class="brand-emblem" title="Trường Đại học Công nghiệp Hà Nội">HaUI</div>
+        <div class="brand-text">
+          <span class="brand-title">FMN_EduWarning</span>
+          <span class="brand-subtitle">Cascade Fuzzy Min-Max &bull; Quy chế ĐHCNHN</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Điều hướng chính">
+        <a href="#tong-quan" class="nav-link active">Tổng quan</a>
+        <a href="#quy-che" class="nav-link">Quy chế ĐHCNHN</a>
+        <a href="#fmnn-lab" class="nav-link">Mạng mờ FMNN</a>
+        <a href="#danh-gia" class="nav-link">Đánh giá &amp; Luật</a>
+        <a href="#du-bao" class="nav-link">Dự báo AI</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="themeToggleBtn" class="btn-icon" type="button" title="Chuyển đổi giao diện Sáng / Tối" aria-label="Đổi giao diện">
+          🌙
+        </button>
+        <a href="#du-bao" class="btn-primary">⚡ Mô phỏng Dự báo AI</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================= 1. HERO & TỔNG QUAN ======================= -->
+  <section id="tong-quan" class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-badges">
+            <span class="hero-pill gold">🏛️ Trường Đại học Công nghiệp Hà Nội (HaUI)</span>
+            <span class="hero-pill">📜 QĐ 744 &amp; 666/QĐ-ĐHCN &bull; QĐ 1633/2025</span>
+            <span class="hero-pill">🧠 Explainable AI (White-Box FMNN)</span>
+          </div>
+          <h1>
+            Hệ thống Dự báo Học lực &amp; <br />
+            <span class="accent">Cảnh báo Học tập Sớm bằng Mạng Nơ-ron Mờ Liên hoàn</span>
+          </h1>
+          <p class="hero-lead">
+            Kết hợp mô hình <strong>Cascade Fuzzy Min-Max Neural Network (FMNN)</strong> 2 giai đoạn với hệ thống
+            <strong>Quy chế đào tạo tín chỉ ĐHCNHN</strong>. Giải quyết triệt để bài toán mất cân bằng dữ liệu nghiêm trọng
+            (<strong>98.16%</strong> Bình thường / <strong>1.84%</strong> Cảnh báo) trên <strong>24,963</strong> hồ sơ thực tế,
+            đồng thời trích xuất trực tiếp <strong>314 siêu hộp mờ</strong> thành các luật <code>NẾU – THÌ</code> minh bạch cho Cố vấn học tập.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#du-bao" class="btn-primary">🎯 Chạy Thử Dự báo &amp; Tư vấn Quy chế</a>
+            <a href="#danh-gia" class="btn-outline">📊 Xem Đánh giá Mô hình &amp; Kho Luật Mờ</a>
+            <a href="#quy-che" class="btn-outline">⚖️ Tra cứu Điều 10, 11, 13 &amp; QĐ 1633</a>
+          </div>
+        </div>
+
+        <div class="hero-arch-card">
+          <div class="hero-arch-title">
+            <span>Kiến trúc Liên hoàn (Cascade Pipeline)</span>
+            <span class="mono">5 Đặc trưng &rarr; 314 Hộp mờ</span>
+          </div>
+          <div class="cascade-mini-flow">
+            <div class="flow-node">
+              <div class="flow-step-num">1</div>
+              <div class="flow-node-body">
+                <strong>Đầu vào &amp; Chuẩn hóa Min-Max [0, 1]</strong>
+                <span>5 chỉ số: <code>TBC HK</code>, <code>TBC TL</code>, <code>Số TC Đạt</code>, <code>Số TC F</code>, <code>Kỳ xét</code></span>
+              </div>
+            </div>
+            <div class="flow-node">
+              <div class="flow-step-num">2</div>
+              <div class="flow-node-body">
+                <strong>Stage 1: FMNN Phân loại 6 Mức Học lực</strong>
+                <span><code>θ_hl = 0.18, γ_hl = 1.0</code> &bull; 182 Hyperboxes (Kém &rarr; Xuất sắc)</span>
+              </div>
+            </div>
+            <div class="flow-node stage2">
+              <div class="flow-step-num">3</div>
+              <div class="flow-node-body">
+                <strong>Stage 2: FMNN Cảnh báo + Gaussian Jittering (&times;6)</strong>
+                <span>Kích hoạt khi <code>Học lực &le; 2</code> &bull; Bất đối xứng <code>0.8θ / 1.2θ</code> (132 hộp)</span>
+              </div>
+            </div>
+            <div class="flow-node final">
+              <div class="flow-step-num">4</div>
+              <div class="flow-node-body">
+                <strong>Luật Dự phòng Quy chế (Điều 11 &amp; 14) &amp; Giải thích IF-THEN</strong>
+                <span>Bảo vệ SV bảo lưu/tạm hoãn &bull; Tư vấn lộ trình học tập cá nhân hóa</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6 LIVE KPI CARDS -->
+      <div class="kpi-strip">
+        <div class="kpi-card">
+          <div class="kpi-label">Hồ sơ Sinh viên Sạch</div>
+          <div class="kpi-value" id="kpiCleanRows">24,963</div>
+          <div class="kpi-sub">Từ 47,863 dòng thô &bull; 47 ngành</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Tỷ lệ Mất cân bằng</div>
+          <div class="kpi-value" id="kpiImbalance">1.84%</div>
+          <div class="kpi-sub">460 Cảnh báo / 24,503 Bình thường</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Siêu tham số Tối ưu</div>
+          <div class="kpi-value" id="kpiBestParams">0.18 | 0.12</div>
+          <div class="kpi-sub"><code>θ_hl=0.18, θ_cb=0.12, γ=1.0</code></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Tổng Siêu hộp mờ</div>
+          <div class="kpi-value" id="kpiBoxesCount">314</div>
+          <div class="kpi-sub">182 hộp Học lực + 132 hộp Cảnh báo</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">F1-Macro (Tập Train)</div>
+          <div class="kpi-value" id="kpiTrainF1">98.70%</div>
+          <div class="kpi-sub">19,970 mẫu &bull; Độ nhạy 98.64%</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">F1-Macro (Tập Test)</div>
+          <div class="kpi-value" id="kpiTestF1">97.83%</div>
+          <div class="kpi-sub">4,993 mẫu độc lập &bull; Độ nhạy 97.83%</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= QUY TRÌNH 4 BƯỚC MÃ NGUỒN ======================= -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">🔬 Quy trình Nghiên cứu &amp; Triển khai Mã nguồn</span>
+          <h2 class="section-title">Luồng Thực thi Toàn diện từ Dữ liệu Thô đến Hệ Hỗ trợ Quyết định</h2>
+          <p class="section-desc">
+            Nhấn vào từng giai đoạn để xem chi tiết thuật toán, kỹ thuật xử lý mất cân bằng dữ liệu và sự tương ứng trực tiếp với các tệp mã nguồn trong dự án.
+          </p>
+        </div>
+      </div>
+
+      <div class="pipeline-stepper" role="tablist">
+        <button class="step-tab active" data-step="0" type="button">
+          <span class="step-badge">code/Tienxl.ipynb</span>
+          <h4>1. Làm sạch &amp; Chia tách 80/20</h4>
+          <p>Khử 22,896 dòng trùng, đồng nhất 47 ngành, chia Stratified.</p>
+        </button>
+        <button class="step-tab" data-step="1" type="button">
+          <span class="step-badge">code/StratifiedKFold.ipynb</span>
+          <h4>2. Thi thử 10-Fold Tìm (θ, γ)</h4>
+          <p>Chỉ dùng 80% Train để chống rò rỉ dữ liệu (Data Leakage).</p>
+        </button>
+        <button class="step-tab" data-step="2" type="button">
+          <span class="step-badge">code/FMN_EduWarning.ipynb</span>
+          <h4>3. Huấn luyện Cascade FMNN</h4>
+          <p>2 tầng mạng mờ + Jittering &times;6 + Co hộp khử chồng lấn.</p>
+        </button>
+        <button class="step-tab" data-step="3" type="button">
+          <span class="step-badge">Quy chế ĐHCNHN + Luật Mờ</span>
+          <h4>4. Giải thích Luật &amp; Tư vấn</h4>
+          <p>Dịch 314 hộp mờ sang IF-THEN &amp; đối chiếu Điều 10, 11, 13.</p>
+        </button>
+      </div>
+
+      <div id="pipelineStepDetail" class="step-detail-box"></div>
+    </div>
+  </section>
+
+  <!-- ======================= 2. QUY CHẾ ĐÀO TẠO ĐHCNHN ======================= -->
+  <section id="quy-che" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">⚖️ Cơ sở Pháp lý &amp; Nghiệp vụ Đào tạo Tín chỉ</span>
+          <h2 class="section-title">Quy chế Đào tạo Trường Đại học Công nghiệp Hà Nội (HaUI)</h2>
+          <p class="section-desc">
+            Tổng hợp chuẩn xác từ <strong>Văn bản hợp nhất Quy chế đào tạo đại học (QĐ 744/QĐ-ĐHCN ngày 19/08/2021 &amp; QĐ sửa đổi 666/QĐ-ĐHCN ngày 01/06/2023)</strong>
+            và <strong>Quyết định 1633/QĐ-ĐHCN ngày 07/10/2025</strong> (hiệu lực từ 15/10/2025) làm nền tảng xây dựng đặc trưng và luật cảnh báo.
+          </p>
+        </div>
+      </div>
+
+      <div class="tabs-bar" role="tablist">
+        <button class="tab-btn active" data-regtab="dieu11" type="button">🚨 Điều 11: Cảnh báo &amp; Buộc thôi học</button>
+        <button class="tab-btn" data-regtab="thangdiem" type="button">📐 Điều 8, 9, 10: Thang điểm, Điểm liệt &amp; Học lực</button>
+        <button class="tab-btn" data-regtab="tinchi" type="button">📅 Điều 6, 7, 14: Đăng ký TC, HK phụ &amp; Bảo lưu</button>
+        <button class="tab-btn" data-regtab="totnghiep" type="button">🎓 Điều 13, 17: Tốt nghiệp &amp; Hạ hạng bằng 5%</button>
+        <button class="tab-btn" data-regtab="qd1633" type="button">🆕 QĐ 1633/2025: Công nhận &amp; Chuyển đổi Tín chỉ</button>
+      </div>
+
+      <!-- TAB 1: ĐIỀU 11 -->
+      <div id="reg-dieu11" class="tab-panel active">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Điều 11 Khoản 1 — Ngưỡng Cảnh báo Kết quả Học tập</h3>
+                <p class="card-subtitle">Sinh viên bị cảnh báo học tập của học kỳ nếu vi phạm <strong>1 trong 2</strong> điều kiện sau:</p>
+              </div>
+              <span class="badge badge-danger">Cốt lõi Mô hình</span>
+            </div>
+
+            <div class="callout callout-danger" style="margin-bottom: 14px;">
+              <div>
+                <strong>Điểm a — Theo Điểm trung bình học kỳ (<code>TBC HK</code>):</strong>
+                <ul style="margin: 6px 0 0; padding-left: 18px;">
+                  <li>Học kỳ đầu tiên của khóa học (<code>Kỳ xét = 1</code>): <strong><code>TBC HK &lt; 0.80</code></strong></li>
+                  <li>Các học kỳ tiếp theo (<code>Kỳ xét &ge; 2</code>): <strong><code>TBC HK &lt; 1.00</code></strong></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="callout callout-warn" style="margin-bottom: 14px;">
+              <div style="width:100%;">
+                <strong>Điểm b — Theo Điểm trung bình tích lũy (<code>TBC TL</code>) &amp; Trình độ năm học:</strong>
+                <div class="table-wrap" style="margin-top: 8px; background: var(--bg-surface);">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>Trình độ năm học (Điều 10 K5)</th>
+                        <th>Tỷ lệ Tín chỉ tích lũy (<code>KLTL</code>)</th>
+                        <th>Ngưỡng Cảnh báo</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>Năm thứ nhất</strong></td>
+                        <td class="mono">KLTL &le; 1/4 KLCT</td>
+                        <td><span class="badge badge-danger mono">TBC TL &lt; 1.20</span></td>
+                      </tr>
+                      <tr>
+                        <td><strong>Năm thứ hai</strong></td>
+                        <td class="mono">1/4 KLCT &lt; KLTL &le; 1/2 KLCT</td>
+                        <td><span class="badge badge-danger mono">TBC TL &lt; 1.40</span></td>
+                      </tr>
+                      <tr>
+                        <td><strong>Năm thứ ba</strong></td>
+                        <td class="mono">1/2 KLCT &lt; KLTL &le; 3/4 KLCT</td>
+                        <td><span class="badge badge-danger mono">TBC TL &lt; 1.60</span></td>
+                      </tr>
+                      <tr>
+                        <td><strong>Năm tiếp theo / Cuối khóa</strong></td>
+                        <td class="mono">KLTL &gt; 3/4 KLCT</td>
+                        <td><span class="badge badge-danger mono">TBC TL &lt; 1.80</span></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Điều 11 Khoản 2 — Buộc thôi học &amp; Ánh xạ vào Code FMNN</h3>
+                <p class="card-subtitle">Cơ chế kết hợp trí tuệ mờ (FMNN) với quy tắc nghiệp vụ Phòng Đào tạo</p>
+              </div>
+              <span class="badge badge-info">AI + Quy chế</span>
+            </div>
+
+            <div class="callout callout-danger" style="margin-bottom: 14px;">
+              <div>
+                <strong>3 Trường hợp Buộc thôi học (Điều 11 Khoản 2 &amp; Điều 2 Khoản 5b):</strong>
+                <ol style="margin: 6px 0 0; padding-left: 18px;">
+                  <li><strong>Lần thứ 2 liên tiếp</strong> bị cảnh báo học tập theo điểm a hoặc điểm b khoản 1 Điều 11.</li>
+                  <li>Vượt quá thời gian tối đa hoàn thành khóa học (<strong>không quá 06 năm</strong> đối với khóa tuyển sinh từ 03/05/2021 trở đi).</li>
+                  <li>Không đăng ký khối lượng học tập trong <strong>02 học kỳ chính liên tiếp</strong>.</li>
+                </ol>
+                <div style="margin-top:6px; font-size:12.5px; color:var(--text-muted);">
+                  ⏱️ <em>Thời hạn thông báo (Khoản 4):</em> Trưởng khoa thông báo cho SV trong <strong>10 ngày làm việc</strong> (cảnh báo) và <strong>01 tháng</strong> (buộc thôi học) kể từ ngày ký quyết định.
+                </div>
+              </div>
+            </div>
+
+            <div class="callout callout-info">
+              <div>
+                <strong>Vì sao cần Mạng mờ FMNN thay vì chỉ dùng biểu thức <code>if-else</code> đơn thuần?</strong>
+                <ul style="margin: 6px 0 0; padding-left: 18px;">
+                  <li>Trong dữ liệu thực tế, không có sẵn cột <code>KLCT</code> (tổng tín chỉ từng ngành dao động 125–155 TC) và có các trường hợp biên phức tạp như <strong>nghỉ học tạm thời / bảo lưu</strong> (<code>TBC HK = 0, Số TC F = 0, Số TC Đạt &gt; 0</code> theo Điều 14) hoặc <strong>gộp điểm học kỳ phụ</strong> (Điều 10 K1c).</li>
+                  <li>Mạng <strong>Cascade FMNN</strong> tự học vùng ranh giới phi tuyến trên không gian 5 chiều <code>(TBC HK, TBC TL, TC Đạt, TC F, Kỳ xét)</code> để phát hiện sớm cả nhóm sinh viên mấp mé ngưỡng nguy hiểm, kết hợp cùng <code>Fallback Rules</code> bảo vệ sinh viên nghỉ phép hợp lệ.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: THANG ĐIỂM & HỌC LỰC -->
+      <div id="reg-thangdiem" class="tab-panel">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Quy đổi Thang điểm 10 – Điểm chữ – Thang 4 &amp; Xếp loại Học lực</h3>
+                <p class="card-subtitle">Điều 9 Khoản 7 &amp; Điều 10 Khoản 2, Khoản 4 (Khớp 100% nhãn Stage 1 FMNN)</p>
+              </div>
+            </div>
+            <div class="table-wrap" style="margin-bottom: 14px;">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Thang 10</th>
+                    <th>Điểm chữ</th>
+                    <th>Thang 4</th>
+                    <th>Trạng thái / Ý nghĩa</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td class="mono">8.5 – 10.0</td><td><strong>A</strong></td><td class="mono">4.0</td><td><span class="badge hl-6">Đạt (Giỏi / Xuất sắc)</span></td></tr>
+                  <tr><td class="mono">7.7 – 8.4</td><td><strong>B+</strong></td><td class="mono">3.5</td><td><span class="badge hl-5">Đạt (Khá / Giỏi)</span></td></tr>
+                  <tr><td class="mono">7.0 – 7.6</td><td><strong>B</strong></td><td class="mono">3.0</td><td><span class="badge hl-4">Đạt (Khá)</span></td></tr>
+                  <tr><td class="mono">6.2 – 6.9</td><td><strong>C+</strong></td><td class="mono">2.5</td><td><span class="badge hl-4">Đạt (Trung bình / Khá)</span></td></tr>
+                  <tr><td class="mono">5.5 – 6.1</td><td><strong>C</strong></td><td class="mono">2.0</td><td><span class="badge hl-3">Đạt (Chuẩn tối thiểu TN)</span></td></tr>
+                  <tr><td class="mono">4.7 – 5.4</td><td><strong>D+</strong></td><td class="mono">1.5</td><td><span class="badge hl-2">Đạt (Cần cải thiện)</span></td></tr>
+                  <tr><td class="mono">4.0 – 4.6</td><td><strong>D</strong></td><td class="mono">1.0</td><td><span class="badge hl-2">Đạt mức tối thiểu HP</span></td></tr>
+                  <tr><td class="mono">&lt; 4.0 (hoặc liệt)</td><td><strong>F</strong></td><td class="mono">0.0</td><td><span class="badge hl-1">Không đạt — Phải học lại</span></td></tr>
+                  <tr><td class="mono">Đặc biệt</td><td class="mono">P, I, X, R</td><td class="mono">—</td><td>Không tính vào TBC (<code>R</code>: miễn/chuyển đổi TC; <code>I</code>: hoãn thi &le;2 HK)</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="grid-3" style="gap:8px;">
+              <div class="badge hl-6" style="justify-content:center; padding:7px;">Mã 6 &bull; Xuất sắc: 3.60–4.00</div>
+              <div class="badge hl-5" style="justify-content:center; padding:7px;">Mã 5 &bull; Giỏi: 3.20–3.59</div>
+              <div class="badge hl-4" style="justify-content:center; padding:7px;">Mã 4 &bull; Khá: 2.50–3.19</div>
+              <div class="badge hl-3" style="justify-content:center; padding:7px;">Mã 3 &bull; TB: 2.00–2.49</div>
+              <div class="badge hl-2" style="justify-content:center; padding:7px;">Mã 2 &bull; Yếu: 1.00–1.99</div>
+              <div class="badge hl-1" style="justify-content:center; padding:7px;">Mã 1 &bull; Kém: &lt; 1.00</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Kiểm tra Nhanh Điểm Học phần, Cấm thi 30% &amp; Điểm liệt Thi Cuối kỳ</h3>
+                <p class="card-subtitle">Mô phỏng công thức Điều 8 Khoản 6e &amp; Điều 9 Khoản 2, Khoản 4 (Sửa đổi QĐ 666/2023)</p>
+              </div>
+            </div>
+
+            <div class="callout callout-warn" style="margin-bottom: 14px;">
+              <div>
+                <strong>2 Quy định "Sinh tử" dẫn tới tăng đột biến <code>Số TC F</code>:</strong>
+                <ul style="margin: 5px 0 0; padding-left: 18px;">
+                  <li><strong>Vắng quá 30% số giờ</strong> (lý thuyết hoặc thực hành/thí nghiệm) hoặc không báo cáo tiến độ BTL/Đồ án &rarr; Cấm thi kết thúc HP, nhận điểm <strong>F (0.0)</strong>.</li>
+                  <li><strong>Điểm liệt thi kết thúc học phần = 0</strong> (QĐ 666/2023) &rarr; Bất kể điểm quá trình cao bao nhiêu, điểm tổng kết học phần bắt buộc nhận <strong>0 điểm (F)</strong>!</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="grid-2" style="gap: 12px; margin-bottom: 12px;">
+              <div>
+                <label class="form-label-row" for="quickScoreTx"><span>Điểm Thường xuyên (HS 1)</span></label>
+                <input id="quickScoreTx" type="number" class="input-control" style="width:100%" min="0" max="10" step="0.5" value="8.0" />
+              </div>
+              <div>
+                <label class="form-label-row" for="quickScoreGk"><span>Điểm Giữa học phần (HS 2)</span></label>
+                <input id="quickScoreGk" type="number" class="input-control" style="width:100%" min="0" max="10" step="0.5" value="7.5" />
+              </div>
+              <div>
+                <label class="form-label-row" for="quickScoreCk"><span>Điểm Thi Kết thúc HP (HS 2)</span></label>
+                <input id="quickScoreCk" type="number" class="input-control" style="width:100%" min="0" max="10" step="0.5" value="6.5" />
+              </div>
+              <div>
+                <label class="form-label-row" for="quickVangPct"><span>Tỷ lệ Vắng mặt trên lớp (%)</span></label>
+                <input id="quickVangPct" type="number" class="input-control" style="width:100%" min="0" max="100" step="1" value="10" />
+              </div>
+            </div>
+
+            <div id="quickScoreOutput" class="callout callout-safe"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: TÍN CHỈ & HỌC KỲ PHỤ -->
+      <div id="reg-tinchi" class="tab-panel">
+        <div class="grid-3">
+          <div class="card">
+            <h3 class="card-title">📅 Tổ chức Học kỳ Chính &amp; Phụ (Điều 6 &amp; 10)</h3>
+            <p style="font-size:13.5px; color:var(--text-secondary);">
+              Mỗi năm học gồm <strong>02 học kỳ chính</strong> (14–16 tuần lên lớp + 02 tuần thi) và <strong>01–02 học kỳ phụ</strong> (05–08 tuần lên lớp + 01 tuần thi).
+            </p>
+            <div class="callout callout-safe">
+              <div>
+                <strong>Chiến lược "Cứu cánh" khỏi Cảnh báo:</strong><br />
+                Theo Điều 10 Khoản 1c, <strong>kết quả học tập trong học kỳ phụ được gộp vào học kỳ chính ngay trước đó</strong> để tính điểm trung bình trong đợt xét học tiếp! Sinh viên trượt môn ở HK chính nên đăng ký gỡ điểm F ngay ở HK phụ.
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">⚖️ Định mức Đăng ký 10 – 27 Tín chỉ (Điều 7)</h3>
+            <ul style="font-size:13.5px; color:var(--text-secondary); padding-left:18px;">
+              <li>Mỗi học kỳ chính bắt buộc đăng ký: <strong>tối thiểu 10 TC, tối đa 27 TC</strong> (không tính GDTC, GDQP-AN).</li>
+              <li>Đợt đăng ký chính cho giữ tạm tối đa <strong>33 TC</strong>; trước khi đóng cổng phải điều chỉnh về &le; 27 TC, nếu không hệ thống <strong>tự động rút ngẫu nhiên</strong>.</li>
+              <li><strong>Rút học phần (Khoản 10):</strong> Từ tuần 03–08 (HK chính) hoặc tuần 02–04 (HK phụ) nếu số TC còn lại vẫn &ge; 10 TC. Tự ý bỏ học bị nhận điểm <strong>F</strong>.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">⏸️ Nghỉ học Tạm thời / Bảo lưu (Điều 14)</h3>
+            <ul style="font-size:13.5px; color:var(--text-secondary); padding-left:18px;">
+              <li>SV được xin nghỉ học tạm thời khi ốm đau, thai sản, nghĩa vụ quân sự, hoặc <strong>vì lý do cá nhân sau khi đã học tối thiểu 01 học kỳ</strong> và không thuộc diện buộc thôi học.</li>
+              <li>Thời gian nghỉ vì lý do cá nhân vẫn tính vào quỹ thời gian tối đa 06 năm.</li>
+              <li>Trong code <code>AcademicWarningPipeline</code>: điều kiện <code>is_deferred_leave = (TBC HK == 0 and TC F == 0 and TC Đạt &gt; 0)</code> giúp không cảnh báo nhầm SV bảo lưu!</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: TỐT NGHIỆP & HẠ BẰNG 5% -->
+      <div id="reg-totnghiep" class="tab-panel">
+        <div class="grid-2">
+          <div class="card">
+            <h3 class="card-title">🎓 Điều kiện Công nhận Tốt nghiệp &amp; Học Song ngành (Điều 13, 17)</h3>
+            <ul style="font-size:13.5px; color:var(--text-secondary); padding-left:18px; margin-bottom:14px;">
+              <li>Tích lũy đủ học phần, số tín chỉ và đạt chuẩn đầu ra của chương trình đào tạo.</li>
+              <li><strong>Điểm trung bình tích lũy toàn khóa đạt từ <code>2.00</code> trở lên</strong> (từ Trung bình trở lên).</li>
+              <li>Hoàn thành GDQP-AN, GDTC, Kỹ năng sử dụng CNTT, chuẩn Ngoại ngữ và không bị kỷ luật đình chỉ.</li>
+              <li><strong>Gia hạn hoàn thiện chuẩn đầu ra (Khoản 5):</strong> SV hết thời gian học tối đa nhưng chỉ còn nợ GDTC, GDQP, CNTT, Ngoại ngữ được hoàn thiện trong vòng <strong>03 năm</strong> tính từ khi hết hạn.</li>
+              <li><strong>Học cùng lúc 2 chương trình (Điều 17):</strong> Đăng ký sớm nhất từ trình độ năm 2. Nếu bị <strong>cảnh báo học tập</strong> hoặc <code>TBC TL &lt; 2.00</code> ở ngành 1 sẽ bị <strong>dừng học chương trình thứ 2</strong> ngay kỳ kế tiếp.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">⚠️ Công cụ Kiểm tra Quy tắc Hạ 1 Bậc Bằng Tốt nghiệp (&gt; 5% TC Học lại)</h3>
+                <p class="card-subtitle">Điều 13 Khoản 4a: Sinh viên có <code>TBC TL</code> loại <strong>Xuất sắc / Giỏi</strong> bị giảm 1 mức hạng bằng nếu tổng TC phải học lại vượt quá 5% tổng TC toàn chương trình!</p>
+              </div>
+            </div>
+            <div class="grid-2" style="gap: 12px; margin-bottom: 12px;">
+              <div>
+                <label class="form-label-row" for="degTotalCredits"><span>Tổng TC Chương trình (KLCT)</span></label>
+                <input id="degTotalCredits" type="number" class="input-control" style="width:100%" min="100" max="180" value="135" />
+              </div>
+              <div>
+                <label class="form-label-row" for="degRetakeCredits"><span>Tổng TC Đã Phải Học lại (do F)</span></label>
+                <input id="degRetakeCredits" type="number" class="input-control" style="width:100%" min="0" max="60" value="7" />
+              </div>
+            </div>
+            <div id="degCheckResult" class="callout callout-warn"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 5: QĐ 1633/2025 -->
+      <div id="reg-qd1633" class="tab-panel">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Quyết định 1633/QĐ-ĐHCN (07/10/2025) — Công nhận KQHT &amp; Chuyển đổi TC</h3>
+                <p class="card-subtitle">Có hiệu lực từ ngày 15/10/2025 (thay thế QĐ 336/QĐ-ĐHCN năm 2024)</p>
+              </div>
+              <span class="badge badge-safe">Mới nhất 2025</span>
+            </div>
+            <ul style="font-size:13.5px; color:var(--text-secondary); padding-left:18px; margin-bottom: 14px;">
+              <li><strong>Giới hạn khối lượng tối đa (Điều 4):</strong> Không vượt quá <strong>50%</strong> khối lượng các học phần tính điểm TBC toàn khóa (riêng chương trình trao đổi sinh viên không quá <strong>25%</strong>).</li>
+              <li><strong>Điều kiện điểm &amp; thời hạn (Điều 3):</strong> Học phần đề nghị công nhận phải đạt tối thiểu điểm <strong>C (2.0 hệ 4 / 5.5 hệ 10)</strong> (hoặc điểm D đối với diện liên thông, từ xa, chuyển ngành, trao đổi SV), tích lũy không quá <strong>05 năm</strong>. Không áp dụng cho Đồ án/Khóa luận tốt nghiệp.</li>
+              <li><strong>Cách ghi điểm (Điều 2):</strong> Học phần miễn học được ghi điểm <strong>"R"</strong>, công nhận đủ tín chỉ tích lũy (<code>Số TC Đạt</code> tăng) nhưng <strong>không tính vào TBC</strong>.</li>
+              <li><strong>Thủ tục &amp; Lệ phí (Điều 8, 10, Phụ lục 04):</strong> Nộp hồ sơ chậm nhất <strong>04 tuần</strong> trước đợt đăng ký học phần HK chính; mức phí xét = <code>0.2 &times; M &times; ĐG_tc</code>.</li>
+            </ul>
+            <div class="callout callout-info">
+              <div>
+                <strong>🏆 Quy đổi Điểm Giải thưởng NCKH &amp; Olympic (Điều 7 K4 &amp; Phụ lục 03):</strong><br />
+                Tối đa 01 học phần/hoạt động: Giải Quốc tế &amp; Quốc gia (Nhất/Nhì/Ba): <strong>10.0 điểm</strong> &bull;
+                Cấp Tỉnh/TP (Nhất <strong>10.0</strong>, Nhì <strong>9.5</strong>, Ba <strong>9.0</strong>) &bull;
+                Cấp Trường (Nhất <strong>9.0</strong>, Nhì <strong>8.0</strong>, Ba <strong>7.0</strong>).
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">Bảng Chuẩn Chứng chỉ Miễn Học phần Ngoại ngữ &amp; Tin học (Phụ lục 01 &amp; 02)</h3>
+            <p class="card-subtitle" style="margin-bottom:12px;">Giúp sinh viên giảm tải tín chỉ trong kỳ chính để tập trung kéo <code>TBC HK</code> &amp; <code>TBC TL</code>:</p>
+            <div class="table-wrap" style="margin-bottom:12px;">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Bậc KNLNNVN</th>
+                    <th>Tiếng Anh (IELTS / TOEIC / Aptis)</th>
+                    <th>Trung / Hàn / Nhật / Đức</th>
+                    <th>Phạm vi Miễn học</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Bậc 3 (B1)</strong></td>
+                    <td class="mono">IELTS 4.5–5.0 | TOEIC 405–600 | Aptis B1</td>
+                    <td class="mono">HSK 3 | TOPIK 3 | JLPT N4 | TDN 3</td>
+                    <td>Miễn HP ngoại ngữ khối không chuyên</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Bậc 4 (B2)</strong></td>
+                    <td class="mono">IELTS 5.5–6.5 | TOEIC 605–700 | Aptis B2</td>
+                    <td class="mono">HSK 4 | TOPIK 4 | JLPT N3</td>
+                    <td>Miễn toàn bộ TA không chuyên / Kỹ năng 1 chuyên ngữ</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Bậc 5 (C1)</strong></td>
+                    <td class="mono">IELTS 7.0–7.5 | TOEIC 705–780 | Aptis C1</td>
+                    <td class="mono">HSK 5 | TOPIK 5 | JLPT N2</td>
+                    <td>Miễn Kỹ năng 1, 2 khối chuyên ngữ</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Bậc 6 (C2)</strong></td>
+                    <td class="mono">IELTS 8.0–9.0 | TOEIC 785–990 | Aptis C2</td>
+                    <td class="mono">HSK 6 | TOPIK 6 | JLPT N1</td>
+                    <td>Miễn Kỹ năng 1, 2, 3 khối chuyên ngữ</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="callout callout-safe">
+              <div>
+                <strong>💻 Chứng chỉ Tin học được miễn HP Kỹ năng sử dụng CNTT (Phụ lục 02):</strong><br />
+                Chứng chỉ Ứng dụng CNTT nâng cao &bull; <strong>MOS</strong> (Microsoft Office Specialist) &bull; <strong>IC3</strong> (Digital Literacy) &bull; <strong>ICDL</strong>.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= 3. PHÒNG THÍ NGHIỆM SIÊU HỘP MỜ FMNN ======================= -->
+  <section id="fmnn-lab" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">🧠 Giải phẫu Mạng Nơ-ron Mờ Simpson (FMNN)</span>
+          <h2 class="section-title">Phòng Thí nghiệm Trực quan Hóa Siêu hộp mờ 2D &amp; Hàm Thuộc mờ</h2>
+          <p class="section-desc">
+            Khám phá trực tiếp <strong>314 siêu hộp mờ</strong> thực tế đã được huấn luyện từ dữ liệu ĐHCNHN hoặc tự tay điều chỉnh
+            <code>θ (theta)</code> và <code>γ (gamma)</code>, nhấp chuột lên mặt phẳng tọa độ để kiểm nghiệm công thức độ thuộc mờ Simpson.
+          </p>
+        </div>
+        <div class="seg-group">
+          <button id="hbModeReal" class="seg-btn active" type="button">📦 314 Siêu hộp mờ Thực tế</button>
+          <button id="hbModeSim" class="seg-btn" type="button">🎛️ Mô phỏng Co giãn (θ, γ)</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <!-- REAL HYPERBOX CONTROLS -->
+          <div id="realHbControls" class="filter-bar">
+            <select id="hbStageSelect" class="select-control">
+              <option value="canhbao">Stage 2: Cảnh báo (132 Hộp mờ)</option>
+              <option value="hocluc">Stage 1: Học lực (182 Hộp mờ)</option>
+            </select>
+            <select id="hbAxisX" class="select-control">
+              <option value="0" selected>Trục X: TBC HK</option>
+              <option value="1">Trục X: TBC TL</option>
+              <option value="2">Trục X: Số TC Đạt</option>
+              <option value="3">Trục X: Số TC F</option>
+              <option value="4">Trục X: Kỳ xét</option>
+            </select>
+            <select id="hbAxisY" class="select-control">
+              <option value="0">Trục Y: TBC HK</option>
+              <option value="1" selected>Trục Y: TBC TL</option>
+              <option value="2">Trục Y: Số TC Đạt</option>
+              <option value="3">Trục Y: Số TC F</option>
+              <option value="4">Trục Y: Kỳ xét</option>
+            </select>
+            <select id="hbMaxBoxes" class="select-control">
+              <option value="40">Top 40 hộp lớn nhất</option>
+              <option value="80" selected>Top 80 hộp lớn nhất</option>
+              <option value="999">Hiển thị Tất cả hộp</option>
+            </select>
+          </div>
+
+          <!-- SIMULATOR HYPERBOX CONTROLS -->
+          <div id="simHbControls" style="display:none; margin-bottom:14px;">
+            <div class="grid-2" style="gap:14px;">
+              <div>
+                <div class="form-label-row">
+                  <span>Giới hạn kích thước hộp <code>θ (theta)</code></span>
+                  <span id="simThetaVal" class="mono badge badge-info">0.18</span>
+                </div>
+                <input id="simThetaSlider" type="range" min="0.06" max="0.40" step="0.02" value="0.18" />
+              </div>
+              <div>
+                <div class="form-label-row">
+                  <span>Độ dốc hàm thuộc mờ <code>γ (gamma)</code></span>
+                  <span id="simGammaVal" class="mono badge badge-warn">1.00</span>
+                </div>
+                <input id="simGammaSlider" type="range" min="0.50" max="4.00" step="0.25" value="1.00" />
+              </div>
+            </div>
+          </div>
+
+          <canvas id="hyperboxCanvas" class="canvas-stage" width="600" height="400"></canvas>
+          <p style="margin: 8px 0 0; font-size: 12.5px; color: var(--text-muted);">
+            💡 <strong>Tương tác:</strong> Nhấp chuột vào bất kỳ vị trí nào trên mặt phẳng 2D để đặt điểm kiểm tra <code>x</code> và xem hộp mờ có độ thuộc cao nhất!
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Giải thích Toán học &amp; Chi tiết Siêu hộp mờ Đang chọn</h3>
+              <p class="card-subtitle">Cơ chế 3 pha học 1 lượt (One-Pass Learning): Mở rộng &rarr; Kiểm tra chồng lấn &rarr; Co hẹp biên</p>
+            </div>
+          </div>
+
+          <div id="hbInspectorPanel" class="callout callout-info" style="margin-bottom: 14px;"></div>
+
+          <h4 style="margin: 0 0 8px; font-size: 14px;">Đồ thị Hàm Độ thuộc mờ Simpson 1D theo tham số <code>γ</code></h4>
+          <canvas id="membershipCurveCanvas" class="canvas-stage" width="560" height="195" style="cursor: default;"></canvas>
+
+          <div class="callout callout-safe" style="margin-top: 14px;">
+            <div style="font-size: 12.8px;">
+              <strong>Công thức trong <code>Hyperbox.calculate_membership(x, γ)</code>:</strong><br />
+              <span class="mono">b_j(x) = 1/(2n) &times; &Sigma; [ (1 - ramp(γ(x_i - w_ji))) + (1 - ramp(γ(v_ji - x_i))) ]</span><br />
+              • Khi điểm <code>x</code> nằm trọn trong hộp <code>[v, w]</code>: độ thuộc đạt tuyệt đối <strong><code>1.00 (100%)</code></strong>.<br />
+              • Khi nhiều hộp hòa điểm độ thuộc: phân xử bằng <strong>khoảng cách Euclid từ <code>x</code> tới tâm hộp <code>c = (v + w)/2</code></strong>.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= 4. ĐÁNH GIÁ MÔ HÌNH & KHO LUẬT MỜ ======================= -->
+  <section id="danh-gia" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">🏆 Kiểm chứng Thực nghiệm &amp; Giải thích Hộp trắng</span>
+          <h2 class="section-title">Đánh giá Hiệu năng Train vs. Test, Ma trận Nhầm lẫn &amp; Kho Luật Mờ</h2>
+          <p class="section-desc">
+            Kiểm chứng độ tổng quát hóa của mô hình <code>AcademicWarningPipeline (θ_hl=0.18, θ_cb=0.12, γ=1.0)</code> trên cả tập Huấn luyện (<code>19,970</code> mẫu)
+            và tập Kiểm thử độc lập hoàn toàn mới (<code>4,993</code> mẫu).
+          </p>
+        </div>
+        <div class="seg-group">
+          <button id="evalSplitTest" class="seg-btn active" type="button">🧪 Tập Test Độc lập (4,993 SV)</button>
+          <button id="evalSplitTrain" class="seg-btn" type="button">🏋️ Tập Train (19,970 SV)</button>
+        </div>
+      </div>
+
+      <!-- METRICS + CONFUSION MATRIX -->
+      <div class="grid-2" style="margin-bottom: 22px;">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title" id="evalCardTitle">Bảng Chỉ số Đánh giá Cảnh báo trên Tập Test (4,993 Mẫu)</h3>
+              <p class="card-subtitle">Tại sao không rơi vào "Bẫy Accuracy" và sức mạnh tổng hợp của Cascade FMNN</p>
+            </div>
+            <span class="badge badge-safe">Khách quan</span>
+          </div>
+
+          <div class="metric-grid" style="margin-bottom: 16px;">
+            <div class="metric-tile">
+              <div class="metric-tile-label">F1-Score (Macro) 🏆</div>
+              <div class="metric-tile-val" id="mF1">97.83%</div>
+              <div class="metric-tile-note">Cân bằng Precision &amp; Recall</div>
+            </div>
+            <div class="metric-tile">
+              <div class="metric-tile-label">Sensitivity (Độ nhạy)</div>
+              <div class="metric-tile-val" id="mSens">97.83%</div>
+              <div class="metric-tile-note">Tỷ lệ bắt đúng SV Cảnh báo</div>
+            </div>
+            <div class="metric-tile">
+              <div class="metric-tile-label">Specificity (Độ đặc hiệu)</div>
+              <div class="metric-tile-val" id="mSpec">99.88%</div>
+              <div class="metric-tile-note">Nhận diện đúng SV Bình thường</div>
+            </div>
+            <div class="metric-tile">
+              <div class="metric-tile-label">Precision (Macro)</div>
+              <div class="metric-tile-val" id="mPrec">96.85%</div>
+              <div class="metric-tile-note">Độ chuẩn xác khi phát cờ báo</div>
+            </div>
+            <div class="metric-tile">
+              <div class="metric-tile-label">Recall (Macro)</div>
+              <div class="metric-tile-val" id="mRec">98.85%</div>
+              <div class="metric-tile-note">Trung bình Sens &amp; Spec</div>
+            </div>
+            <div class="metric-tile">
+              <div class="metric-tile-label">Accuracy Tổng thể</div>
+              <div class="metric-tile-val" id="mAcc">99.84%</div>
+              <div class="metric-tile-note">Vượt xa mức cơ sở 98.16%</div>
+            </div>
+          </div>
+
+          <div class="chart-box" style="height: 195px;">
+            <canvas id="chartTrainVsTest"></canvas>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Ma trận Nhầm lẫn Trực quan (Confusion Matrix 2&times;2)</h3>
+              <p class="card-subtitle">Đối chiếu trực tiếp dự đoán của mô hình với đáp án thực tế Phòng Đào tạo</p>
+            </div>
+          </div>
+
+          <div class="cm-grid" style="margin-bottom: 16px;">
+            <div></div>
+            <div class="cm-axis-label">Mô hình đoán:<br /><strong>Cảnh báo (1)</strong></div>
+            <div class="cm-axis-label">Mô hình đoán:<br /><strong>Bình thường (0)</strong></div>
+
+            <div class="cm-axis-label">Thực tế:<br /><strong>Cảnh báo (1)</strong></div>
+            <div class="cm-cell tp">
+              <div class="cm-tag" style="color:var(--safe-color);">✅ TP (Bắt đúng nguy cơ)</div>
+              <div class="cm-count" id="cmTP">90</div>
+              <div class="cm-desc">SV thực sự bị cảnh báo được AI phát hiện kịp thời</div>
+            </div>
+            <div class="cm-cell fn">
+              <div class="cm-tag" style="color:var(--danger-color);">❌ FN (Bỏ sót nguy cơ)</div>
+              <div class="cm-count" id="cmFN">2</div>
+              <div class="cm-desc">Sai số nghiêm trọng nhất cần giảm thiểu tối đa</div>
+            </div>
+
+            <div class="cm-axis-label">Thực tế:<br /><strong>Bình thường (0)</strong></div>
+            <div class="cm-cell fp">
+              <div class="cm-tag" style="color:var(--warn-color);">⚠️ FP (Báo động giả)</div>
+              <div class="cm-count" id="cmFP">6</div>
+              <div class="cm-desc">SV nằm sát biên nguy hiểm được nhắc nhở sớm</div>
+            </div>
+            <div class="cm-cell tn">
+              <div class="cm-tag" style="color:var(--safe-color);">✅ TN (An toàn chuẩn xác)</div>
+              <div class="cm-count" id="cmTN">4,895</div>
+              <div class="cm-desc">SV học tập bình thường được phân loại chính xác</div>
+            </div>
+          </div>
+
+          <div id="stage1PerfSummary" class="callout callout-info"></div>
+        </div>
+      </div>
+
+      <!-- RULE EXPLORER & STUDENT RECORD EXPLORER -->
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">📜 Kho Luật Logic Mờ <code>NẾU – THÌ</code> (314 Hyperboxes)</h3>
+              <p class="card-subtitle">Giải mã tọa độ <code>[v, w]</code> đã phi chuẩn hóa về thang điểm thực tế của ĐHCNHN</p>
+            </div>
+          </div>
+          <div class="filter-bar">
+            <select id="ruleStageFilter" class="select-control">
+              <option value="canhbao">Stage 2: Luật Cảnh báo (132 hộp)</option>
+              <option value="hocluc">Stage 1: Luật Học lực (182 hộp)</option>
+            </select>
+            <select id="ruleClassFilter" class="select-control">
+              <option value="all">Tất cả nhãn lớp</option>
+            </select>
+            <input id="ruleSearchInput" type="text" class="input-control" placeholder="Tìm hộp #ID..." style="width: 130px;" />
+          </div>
+          <div id="ruleListContainer" style="max-height: 360px; overflow-y: auto; padding-right: 4px;"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">🔎 Tra cứu Đối chiếu Hồ sơ Thực tế &amp; Nạp vào Bộ Mô phỏng</h3>
+              <p class="card-subtitle">Kiểm tra từng sinh viên trong tập Train / Test (bao gồm cả các ca biên khó nhất)</p>
+            </div>
+          </div>
+          <div class="filter-bar">
+            <select id="recSplitFilter" class="select-control">
+              <option value="all">Train &amp; Test</option>
+              <option value="test">Chỉ tập Test</option>
+              <option value="train">Chỉ tập Train</option>
+            </select>
+            <select id="recStatusFilter" class="select-control">
+              <option value="all">Mọi trạng thái</option>
+              <option value="warning">Thực tế Bị Cảnh báo (1)</option>
+              <option value="normal_low">Học lực Yếu/Kém nhưng Bình thường</option>
+              <option value="mismatch">Ca dự đoán lệch (FP / FN)</option>
+            </select>
+            <input id="recSearchInput" type="text" class="input-control" placeholder="Tìm tên ngành, khóa..." style="flex:1; min-width: 140px;" />
+          </div>
+          <div class="table-wrap" style="max-height: 360px; overflow-y: auto;">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>STT</th>
+                  <th>Ngành / Khóa</th>
+                  <th class="text-right">Kỳ</th>
+                  <th class="text-right">TBC HK</th>
+                  <th class="text-right">TBC TL</th>
+                  <th class="text-right">TC Đạt / F</th>
+                  <th>Thực tế &rarr; AI</th>
+                  <th>Thử</th>
+                </tr>
+              </thead>
+              <tbody id="recordTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= 7. LIVE AI SIMULATOR & ADVISOR ======================= -->
+  <section id="du-bao" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">⚡ Hệ Hỗ trợ Quyết định Thời gian thực</span>
+          <h2 class="section-title">Mô phỏng Dự báo AI (Cascade FMNN) &amp; Cố vấn Quy chế ĐHCNHN</h2>
+          <p class="section-desc">
+            Tính toán trực tiếp độ thuộc mờ trên toàn bộ <strong>314 siêu hộp mờ đã huấn luyện</strong> ngay trên trình duyệt,
+            kết hợp kiểm tra tự động các điều khoản <strong>Điều 10, 11, 13, 14 Quy chế ĐHCNHN</strong> và hoạch định điểm mục tiêu học kỳ kế tiếp.
+          </p>
+        </div>
+      </div>
+
+      <!-- PRESET CHIPS -->
+      <div class="preset-bar">
+        <span style="font-size:13px; font-weight:700; align-self:center; margin-right:4px;">📋 Kịch bản mẫu:</span>
+        <button class="preset-chip active" data-preset="sem1_risk" type="button">🚨 Tân SV Nguy cơ Kỳ 1 (TBC 0.72)</button>
+        <button class="preset-chip" data-preset="year2_f" type="button">⚠️ SV Năm 2 Tụt dốc &amp; Nợ 6 TC F</button>
+        <button class="preset-chip" data-preset="fuzzy_border" type="button">🔍 SV Ranh giới Mờ (TBC HK 1.08, TL 1.36)</button>
+        <button class="preset-chip" data-preset="deferred" type="button">⏸️ SV Nghỉ học Tạm thời / Bảo lưu (Điều 14)</button>
+        <button class="preset-chip" data-preset="degree_drop" type="button">🎓 SV Giỏi nhưng Học lại &gt;5% (Hạ bằng Điều 13)</button>
+        <button class="preset-chip" data-preset="safe" type="button">🌟 SV Xuất sắc Toàn diện</button>
+      </div>
+
+      <div class="simulator-layout">
+        <!-- LEFT: INPUT FORM -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Thông số Học tập Sinh viên Đầu vào</h3>
+              <p class="card-subtitle">5 đặc trưng cốt lõi của mạng FMNN + 3 tham số ngữ cảnh Quy chế ĐHCNHN</p>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <div class="form-label-row">
+              <label for="inTbcHk">1. Điểm TBC Học kỳ hiện tại (<code>TBC HK</code>)</label>
+              <span class="mono" style="font-size:12px; color:var(--text-muted);">Hệ 4.00</span>
+            </div>
+            <div class="slider-row">
+              <input id="inTbcHkSlider" type="range" min="0" max="4" step="0.01" value="0.72" />
+              <input id="inTbcHk" type="number" class="input-control mono" min="0" max="4" step="0.01" value="0.72" />
+            </div>
+          </div>
+
+          <div class="form-field">
+            <div class="form-label-row">
+              <label for="inTbcTl">2. Điểm TBC Tích lũy từ đầu khóa (<code>TBC TL</code>)</label>
+              <span class="mono" style="font-size:12px; color:var(--text-muted);">Hệ 4.00</span>
+            </div>
+            <div class="slider-row">
+              <input id="inTbcTlSlider" type="range" min="0" max="4" step="0.01" value="0.72" />
+              <input id="inTbcTl" type="number" class="input-control mono" min="0" max="4" step="0.01" value="0.72" />
+            </div>
+          </div>
+
+          <div class="form-field">
+            <div class="form-label-row">
+              <label for="inTcDat">3. Tổng Số Tín chỉ Đã Đạt / Tích lũy (<code>KLTL</code>)</label>
+              <span class="mono" style="font-size:12px; color:var(--text-muted);">0 – 155 TC</span>
+            </div>
+            <div class="slider-row">
+              <input id="inTcDatSlider" type="range" min="0" max="155" step="1" value="9" />
+              <input id="inTcDat" type="number" class="input-control mono" min="0" max="155" step="1" value="9" />
+            </div>
+          </div>
+
+          <div class="form-field">
+            <div class="form-label-row">
+              <label for="inTcF">4. Số Tín chỉ Không đạt / Điểm F trong kỳ (<code>Số TC F</code>)</label>
+              <span class="mono" style="font-size:12px; color:var(--text-muted);">0 – 27 TC</span>
+            </div>
+            <div class="slider-row">
+              <input id="inTcFSlider" type="range" min="0" max="27" step="1" value="6" />
+              <input id="inTcF" type="number" class="input-control mono" min="0" max="27" step="1" value="6" />
+            </div>
+          </div>
+
+          <div class="form-field">
+            <div class="form-label-row">
+              <label for="inKyXet">5. Học kỳ Đang xét (<code>Kỳ xét</code>)</label>
+              <span class="mono" style="font-size:12px; color:var(--text-muted);">Kỳ 1 – Kỳ 8</span>
+            </div>
+            <div class="slider-row">
+              <input id="inKyXetSlider" type="range" min="1" max="8" step="1" value="1" />
+              <input id="inKyXet" type="number" class="input-control mono" min="1" max="8" step="1" value="1" />
+            </div>
+          </div>
+
+          <hr style="border:none; border-top:1px dashed var(--border-strong); margin: 18px 0;" />
+
+          <h4 style="margin: 0 0 12px; font-size: 13.5px; color: var(--brand-primary);">⚙️ Ngữ cảnh Bổ sung Đối chiếu Quy chế ĐHCNHN</h4>
+
+          <div class="grid-2" style="gap: 12px; margin-bottom: 12px;">
+            <div>
+              <label class="form-label-row" for="inKlct"><span style="font-size:12.5px;">Tổng TC Toàn khóa (KLCT)</span></label>
+              <input id="inKlct" type="number" class="input-control mono" style="width:100%" min="110" max="170" value="135" />
+            </div>
+            <div>
+              <label class="form-label-row" for="inRetakeTc"><span style="font-size:12.5px;">Tổng TC Học lại Toàn khóa</span></label>
+              <input id="inRetakeTc" type="number" class="input-control mono" style="width:100%" min="0" max="60" value="6" />
+            </div>
+          </div>
+
+          <div class="form-field" style="margin-bottom: 12px;">
+            <label class="form-label-row" for="inPrevWarn"><span style="font-size:12.5px;">Trạng thái Cảnh báo Học kỳ chính liền trước (Điều 11 K2a)</span></label>
+            <select id="inPrevWarn" class="select-control" style="width:100%">
+              <option value="0" selected>Không bị cảnh báo ở học kỳ ngay trước đó</option>
+              <option value="1">⚠️ ĐÃ BỊ CẢNH BÁO ở học kỳ ngay trước đó (Nguy cơ lần 2 liên tiếp)</option>
+            </select>
+          </div>
+
+          <label style="display:flex; align-items:center; gap:8px; font-size:13px; font-weight:600; cursor:pointer;">
+            <input id="inUseFallback" type="checkbox" checked style="width:16px; height:16px; accent-color:var(--brand-primary);" />
+            <span>Kích hoạt Luật Dự phòng Cứng (<code>use_rule_fallback = True</code>)</span>
+          </label>
+        </div>
+
+        <!-- RIGHT: REAL-TIME AI + REGULATION VERDICT -->
+        <div>
+          <div id="predBanner" class="result-banner status-warning"></div>
+
+          <div class="grid-2" style="margin-bottom: 16px;">
+            <div class="card" style="padding: 18px;">
+              <h4 style="margin: 0 0 10px; font-size: 14.5px;">🔹 Stage 1: Suy diễn FMNN Học lực (182 Hộp)</h4>
+              <div id="predStage1Box"></div>
+            </div>
+            <div class="card" style="padding: 18px;">
+              <h4 style="margin: 0 0 10px; font-size: 14.5px;">🔸 Stage 2 &amp; Luật Dự phòng Cảnh báo (132 Hộp)</h4>
+              <div id="predStage2Box"></div>
+            </div>
+          </div>
+
+          <div class="card" style="padding: 18px; margin-bottom: 16px;">
+            <h4 style="margin: 0 0 12px; font-size: 14.5px;">⚖️ Đối chiếu Chi tiết Quy chế Đào tạo ĐHCNHN (Điều 10, 11, 13, 14)</h4>
+            <ul id="predRegChecklist" class="reg-check-list"></ul>
+          </div>
+
+          <div class="card" style="padding: 18px;">
+            <h4 style="margin: 0 0 10px; font-size: 14.5px;">🧭 Khuyến nghị Cố vấn Học tập &amp; Điểm Mục tiêu Học kỳ Kế tiếp</h4>
+            <div id="predActionPlan"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= FOOTER ======================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>Dự án Nghiên cứu Khoa học — FMN_EduWarning</h4>
+          <p style="margin: 0 0 10px; color: #94a3b8;">
+            Hệ thống dự báo xếp loại học lực và cảnh báo học tập sớm dựa trên <strong>Mạng Nơ-ron Mờ Fuzzy Min-Max Liên hoàn (Cascade FMNN)</strong>,
+            huấn luyện trên 24,963 bản ghi thực tế và tích hợp hệ thống văn bản Quy chế đào tạo trình độ đại học tại Trường Đại học Công nghiệp Hà Nội.
+          </p>
+          <span class="badge badge-info mono">Python &bull; Fuzzy Min-Max NN &bull; Stratified 10-Fold CV &bull; Explainable AI</span>
+        </div>
+        <div>
+          <h4>Cấu trúc Mã nguồn Dự án</h4>
+          <ul>
+            <li><code>code/Tienxl.ipynb</code> — Tiền xử lý &amp; Stratified Split 80/20</li>
+            <li><code>code/StratifiedKFold.ipynb</code> — Tối ưu 10-Fold <code>(θ, γ)</code></li>
+            <li><code>code/FMN_EduWarning.ipynb</code> — Mô hình Cascade FMNN</li>
+            <li><code>results/</code> — Nhật ký 10-Fold &amp; Kết quả dự đoán CSV</li>
+            <li><code>demo/</code> — Cổng trình bày trực quan &amp; Mô phỏng AI</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Căn cứ Quy chế Đào tạo HaUI</h4>
+          <ul>
+            <li>Quyết định <code>744/QĐ-ĐHCN</code> (19/08/2021)</li>
+            <li>Quyết định sửa đổi <code>666/QĐ-ĐHCN</code> (01/06/2023)</li>
+            <li>Quyết định <code>1633/QĐ-ĐHCN</code> (07/10/2025 — Công nhận KQHT &amp; Chuyển đổi tín chỉ)</li>
+            <li>Cổng thông tin SV: <a href="https://sv.dhcnhn.vn" target="_blank" rel="noopener">sv.dhcnhn.vn</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/project_data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
